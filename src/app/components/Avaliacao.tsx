@@ -99,6 +99,10 @@ export default function Avaliacao() {
         </div>
       </section>
       <div className="mt-4 rounded-xl border border-[#e5ded3] bg-[#fffdf9] p-5 text-xs leading-6 text-slate-600"><strong className="block text-sm text-[#182b32]">Importante</strong> Esta calculadora oferece uma estimativa orientativa pelo método comparativo simplificado. Não substitui vistoria, análise de mercado completa ou laudo técnico de avaliação imobiliária.</div>
+      <div className="mt-5 rounded-xl border border-[#e5ded3] bg-white px-5 py-4 text-sm text-slate-600">
+        <p className="font-semibold text-[#182b32]">Edison Tadeo de Oliveira</p>
+        <p className="mt-1">Corretor de imóveis · CRECI-PR nº 23.196</p>
+      </div>
       <section className="mt-5 rounded-2xl border border-[#e5ded3] bg-white p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#987447]">Atendimento personalizado</p>
         <h2 className="mt-2 text-xl font-semibold">Solicite uma avaliação profissional</h2>
