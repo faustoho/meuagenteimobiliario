@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, CircleHelp, Plus, RotateCcw, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, CircleHelp, MessageCircle, Plus, RotateCcw, Trash2, XCircle } from 'lucide-react';
 
 type Amostra = { id: number; valor: string; area: string };
 const inicial = (): Amostra[] => Array.from({ length: 3 }, (_, i) => ({ id: i + 1, valor: '', area: '' }));
@@ -15,6 +15,9 @@ export default function Avaliacao() {
   const [areaAvaliada, setAreaAvaliada] = useState('');
   const [amostras, setAmostras] = useState<Amostra[]>(inicial);
   const [nextId, setNextId] = useState(4);
+  const [nomeContato, setNomeContato] = useState('');
+  const [telefoneContato, setTelefoneContato] = useState('');
+  const [localizacao, setLocalizacao] = useState('');
   const resultado = useMemo(() => {
     const validas = amostras.map(a => {
       const valor = numero(a.valor), area = numero(a.area);
@@ -30,6 +33,23 @@ export default function Avaliacao() {
   const total = resultado.mediaFinal !== null && numero(areaAvaliada) !== null ? resultado.mediaFinal * Number(areaAvaliada) : null;
   const update = (id: number, field: 'valor' | 'area', value: string) => setAmostras(old => old.map(a => a.id === id ? { ...a, [field]: value } : a));
   const limpar = () => { setTitulo(''); setTipo('Casa'); setAreaAvaliada(''); setAmostras(inicial()); setNextId(4); };
+  const solicitarAvaliacao = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const linhas = [
+      'Olá, Edison! Gostaria de solicitar uma avaliação profissional do meu imóvel.',
+      'Nome: ' + nomeContato.trim(),
+      'WhatsApp: ' + telefoneContato.trim(),
+      'Localização: ' + localizacao.trim(),
+      'Tipo: ' + tipo,
+      titulo.trim() ? 'Imóvel: ' + titulo.trim() : '',
+      numero(areaAvaliada) !== null ? 'Área: ' + areaAvaliada + ' m²' : '',
+      total !== null ? 'Estimativa pela calculadora: ' + brl(total) : '',
+      resultado.mediaFinal !== null ? 'Média comparativa: ' + brl(resultado.mediaFinal) + '/m²' : '',
+      resultado.validas.length ? 'Amostras utilizadas: ' + resultado.aceitas.length + ' de ' + resultado.validas.length : '',
+      'Gostaria de conversar sobre uma avaliação mais detalhada.'
+    ].filter(Boolean);
+    window.open('https://wa.me/5541984836669?text=' + encodeURIComponent(linhas.join('\\n')), '_blank', 'noopener,noreferrer');
+  };
   const input = 'mt-2 w-full rounded-xl border border-[#d9d3c9] bg-white px-4 py-3 text-[#182b32] outline-none transition focus:border-[#a58253] focus:ring-2 focus:ring-[#a58253]/15';
   return <main className="min-h-screen bg-[#f5f2ec] text-[#182b32]">
     <header className="border-b border-[#e6e0d6] bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
@@ -79,7 +99,18 @@ export default function Avaliacao() {
         </div>
       </section>
       <div className="mt-4 rounded-xl border border-[#e5ded3] bg-[#fffdf9] p-5 text-xs leading-6 text-slate-600"><strong className="block text-sm text-[#182b32]">Importante</strong> Esta calculadora oferece uma estimativa orientativa pelo método comparativo simplificado. Não substitui vistoria, análise de mercado completa ou laudo técnico de avaliação imobiliária.</div>
-      <Link href="/contato" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#d9b78c] px-5 py-4 text-sm font-semibold text-[#182b32]">Falar com um corretor <ArrowRight size={17}/></Link>
+      <section className="mt-5 rounded-2xl border border-[#e5ded3] bg-white p-6 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#987447]">Atendimento personalizado</p>
+        <h2 className="mt-2 text-xl font-semibold">Solicite uma avaliação profissional</h2>
+        <p className="mt-3 text-sm leading-6 text-slate-600">Quer uma análise mais detalhada do valor do seu imóvel? Envie sua solicitação diretamente ao Edison pelo WhatsApp.</p>
+        <form onSubmit={solicitarAvaliacao} className="mt-5 space-y-4">
+          <label className="block text-sm font-medium">Seu nome *<input className={input} required maxLength={100} value={nomeContato} onChange={e=>setNomeContato(e.target.value)} placeholder="Nome completo" autoComplete="name"/></label>
+          <label className="block text-sm font-medium">Seu WhatsApp *<input className={input} required type="tel" maxLength={30} value={telefoneContato} onChange={e=>setTelefoneContato(e.target.value)} placeholder="(41) 99999-9999" autoComplete="tel"/></label>
+          <label className="block text-sm font-medium">Cidade e bairro do imóvel *<input className={input} required maxLength={120} value={localizacao} onChange={e=>setLocalizacao(e.target.value)} placeholder="Ex.: Curitiba, Água Verde"/></label>
+          <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-[#d9b78c] px-4 py-4 text-sm font-semibold text-[#182b32] transition hover:bg-[#cfa979]"><MessageCircle size={19}/> Solicitar pelo WhatsApp <ArrowRight size={16}/></button>
+        </form>
+        <p className="mt-3 text-xs leading-5 text-slate-500">O WhatsApp abrirá com sua mensagem pronta, incluindo a estimativa quando disponível. Você confirma o envio. Os dados não são armazenados neste site.</p>
+      </section>
       </aside>
     </div>
   </main>;
