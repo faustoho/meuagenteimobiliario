@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, CircleHelp, MessageCircle, Plus, RotateCcw, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calculator, CheckCircle2, CircleHelp, MessageCircle, Award, Plus, RotateCcw, Trash2, XCircle } from 'lucide-react';
 
 type Amostra = { id: number; valor: string; area: string };
 const inicial = (): Amostra[] => Array.from({ length: 3 }, (_, i) => ({ id: i + 1, valor: '', area: '' }));
@@ -110,6 +110,15 @@ export default function Avaliacao() {
           <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-[#d9b78c] px-4 py-4 text-sm font-semibold text-[#182b32] transition hover:bg-[#cfa979]"><MessageCircle size={19}/> Solicitar pelo WhatsApp <ArrowRight size={16}/></button>
         </form>
         <p className="mt-3 text-xs leading-5 text-slate-500">O WhatsApp abrirá com sua mensagem pronta, incluindo a estimativa quando disponível. Você confirma o envio. Os dados não são armazenados neste site.</p>
+      </section>
+      <section className="mt-5 overflow-hidden rounded-2xl border border-[#e5ded3] bg-white shadow-sm">
+        <div className="bg-[#f1e9dd] px-6 py-5"><div className="flex items-center gap-3"><Award size={28} className="text-[#987447]"/><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#987447]">Qualificação profissional</p><h2 className="mt-1 text-lg font-semibold">Experiência em avaliação imobiliária</h2></div></div></div>
+        <div className="space-y-3 p-6 text-sm">
+          <p className="font-semibold">Edison Tadeo de Oliveira</p>
+          <p className="text-slate-600">CRECI 6ª Região/PR nº 23.196, conforme certificado apresentado.</p>
+          <p className="text-slate-600">Certificado de Registro de Avaliador Imobiliário COFECI nº 18.000, emitido em 25/05/2016, referente ao Cadastro Nacional de Avaliadores Imobiliários (CNAI) e à emissão de Parecer Técnico de Avaliação Mercadológica (PTAM).</p>
+          <p className="rounded-lg bg-[#f8f5ef] p-3 text-xs leading-5 text-slate-600">Documento histórico: o certificado apresentado tinha validade de três anos a partir da emissão. A situação atual do registro profissional e do CNAI não foi verificada.</p>
+        </div>
       </section>
       </aside>
     </div>
